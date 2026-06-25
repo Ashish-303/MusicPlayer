@@ -1,0 +1,1178 @@
+@import url('https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=Orbitron:wght@400;500;700;900&family=Outfit:wght@200;300;400;500;600;700;800&display=swap');
+
+/* --- CSS Variables & Design System --- */
+:root {
+  /* Fonts */
+  --font-sans: 'Outfit', sans-serif;
+  --font-mono: 'Courier Prime', monospace;
+  --font-lcd: 'Orbitron', sans-serif;
+
+  /* Accent Colors - Blue (Default) */
+  --accent-color: #3b82f6;
+  --accent-glow: rgba(59, 130, 246, 0.4);
+  --accent-rgb: 59, 130, 246;
+
+  /* Timing */
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Accent Color Variations */
+.accent-blue {
+  --accent-color: #3b82f6;
+  --accent-glow: rgba(59, 130, 246, 0.4);
+  --accent-rgb: 59, 130, 246;
+}
+.accent-pink {
+  --accent-color: #ec4899;
+  --accent-glow: rgba(236, 72, 153, 0.4);
+  --accent-rgb: 236, 72, 153;
+}
+.accent-green {
+  --accent-color: #10b981;
+  --accent-glow: rgba(16, 185, 129, 0.4);
+  --accent-rgb: 16, 185, 129;
+}
+.accent-orange {
+  --accent-color: #f97316;
+  --accent-glow: rgba(249, 115, 22, 0.4);
+  --accent-rgb: 249, 115, 22;
+}
+
+/* Light/Dark Theme Tokens */
+.theme-dark {
+  --bg-primary: #0f172a;
+  --bg-secondary: #1e293b;
+  --bg-tertiary: #334155;
+  --bg-glass: rgba(15, 23, 42, 0.7);
+  --border-color: rgba(255, 255, 255, 0.08);
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.5), 0 8px 10px -6px rgb(0 0 0 / 0.5);
+  --shadow-glow: 0 0 15px var(--accent-glow);
+}
+
+.theme-light {
+  --bg-primary: #f8fafc;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #e2e8f0;
+  --bg-glass: rgba(255, 255, 255, 0.7);
+  --border-color: rgba(0, 0, 0, 0.08);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+  --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.05), 0 8px 10px -6px rgb(0 0 0 / 0.05);
+  --shadow-glow: 0 0 10px rgba(var(--accent-rgb), 0.2);
+}
+
+/* --- Base Reset --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  overflow: hidden;
+  transition: background-color 0.5s ease, color 0.5s ease;
+  user-select: none;
+}
+
+/* --- Scrollbar Customization --- */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* --- App Layout --- */
+.app-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  background: radial-gradient(circle at top right, rgba(var(--accent-rgb), 0.08), transparent 45%);
+}
+
+.sidebar {
+  width: 260px;
+  background-color: var(--bg-secondary);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  gap: 32px;
+  z-index: 10;
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+/* --- Glassmorphic Containers (Normal/Minimal Theme) --- */
+.glass-panel {
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-color);
+  border-radius: 24px;
+  box-shadow: var(--shadow-lg);
+}
+
+/* --- Button Styling --- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.btn-primary {
+  background-color: var(--accent-color);
+  color: #ffffff;
+  box-shadow: 0 4px 14px 0 rgba(var(--accent-rgb), 0.4);
+}
+.btn-primary:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px 0 rgba(var(--accent-rgb), 0.5);
+}
+
+.btn-secondary {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+.btn-secondary:hover {
+  background-color: var(--border-color);
+}
+
+.btn-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  padding: 0;
+}
+
+/* --- Normal/Minimal Player Design --- */
+.normal-player {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  gap: 32px;
+}
+
+.album-art-container {
+  position: relative;
+  width: 320px;
+  height: 320px;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg), 0 0 40px rgba(var(--accent-rgb), 0.15);
+  transition: var(--transition-smooth);
+}
+
+.album-art-container:hover {
+  transform: scale(1.02);
+}
+
+.album-art {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.song-info {
+  text-align: center;
+  max-width: 450px;
+}
+
+.song-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.song-artist {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--accent-color);
+}
+
+.controls-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 450px;
+  gap: 20px;
+}
+
+.progress-bar-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.progress-time-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+}
+
+.progress-bar-bg {
+  width: 100%;
+  height: 6px;
+  background-color: var(--bg-tertiary);
+  border-radius: 3px;
+  position: relative;
+  cursor: pointer;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background-color: var(--accent-color);
+  border-radius: 3px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-shadow: 0 0 10px var(--accent-glow);
+}
+
+.progress-handle {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--accent-color);
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 8px #ffffff;
+  transition: transform 0.1s ease;
+  pointer-events: none;
+}
+
+.progress-bar-bg:hover .progress-handle {
+  transform: translate(-50%, -50%) scale(1.3);
+}
+
+.playback-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+}
+
+.btn-play-pause {
+  width: 64px;
+  height: 64px;
+  background-color: var(--accent-color);
+  color: #ffffff;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(var(--accent-rgb), 0.4);
+  transition: var(--transition-smooth);
+}
+.btn-play-pause:hover {
+  transform: scale(1.08);
+  box-shadow: 0 8px 24px rgba(var(--accent-rgb), 0.5), var(--shadow-glow);
+}
+.btn-play-pause:active {
+  transform: scale(0.95);
+}
+
+.btn-control-secondary {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+.btn-control-secondary:hover {
+  color: var(--text-primary);
+  transform: scale(1.1);
+}
+
+/* --- Vinyl Turntable Player Theme Design --- */
+.vinyl-player-page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 40px;
+  gap: 32px;
+  background-color: var(--bg-primary);
+  transition: background-color 1s ease;
+}
+
+/* Ambient Blurred Aura Background */
+.ambient-blur-bg {
+  position: absolute;
+  top: -10%;
+  left: -10%;
+  width: 120%;
+  height: 120%;
+  background-size: cover;
+  background-position: center;
+  filter: blur(80px) saturate(1.8) brightness(0.35);
+  opacity: 0;
+  transform: scale(1.1);
+  transition: opacity 1.5s ease-in-out, background-image 1.5s ease-in-out;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.screensaver-active .ambient-blur-bg {
+  opacity: 0.95;
+  animation: slow-shift 20s ease infinite alternate;
+}
+
+@keyframes slow-shift {
+  0% { transform: scale(1.05) translate(0px, 0px) rotate(0deg); }
+  50% { transform: scale(1.15) translate(10px, -15px) rotate(2deg); }
+  100% { transform: scale(1.05) translate(-10px, 10px) rotate(-1deg); }
+}
+
+/* Turntable Assembly */
+.turntable-assembly {
+  position: relative;
+  z-index: 2;
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.screensaver-active .turntable-assembly {
+  transform: scale(1.18) translateY(-40px);
+}
+
+/* Turntable Chassis (Vintage Deck) */
+.turntable-chassis {
+  width: 460px;
+  height: 340px;
+  background: #3e2723; /* Deep vintage mahogany wood base */
+  border: 12px solid #2d1916;
+  border-radius: 24px;
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.9), 0 20px 50px rgba(0,0,0,0.8);
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding-left: 28px;
+  overflow: hidden;
+  border-top: 12px solid #4e342e;
+  border-left: 12px solid #4e342e;
+}
+
+.turntable-wood-grain {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.08;
+  background: repeating-linear-gradient(90deg, #000, #000 2px, transparent 2px, transparent 10px);
+  pointer-events: none;
+}
+
+/* Turntable Platter (Aluminum/Rubber rim) */
+.turntable-platter {
+  width: 275px;
+  height: 275px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #333 30%, #111 70%, #444 71%, #111 73%, #000 100%);
+  border: 4px solid #1a1a1a;
+  box-shadow: inset 0 0 15px rgba(0,0,0,0.9), 0 8px 16px rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* Vinyl Record */
+.vinyl-record {
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #222 30%, #0c0c0c 100%);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.7);
+  transition: transform 0.5s ease;
+}
+
+/* Conic Groove Highlights */
+.vinyl-grooves {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 45deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.06) 10%,
+    transparent 20%,
+    transparent 50%,
+    rgba(255, 255, 255, 0.06) 60%,
+    transparent 70%,
+    transparent 100-percent
+  );
+  pointer-events: none;
+}
+
+/* Center Record Label */
+.vinyl-center-label {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background-color: #fff;
+  border: 2px solid #000;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: 0 0 5px rgba(0,0,0,0.5);
+}
+
+.vinyl-album-art {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.vinyl-center-spindle {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #e2e8f0;
+  border: 2px solid #475569;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.8);
+}
+
+/* Vinyl Spinning Animation */
+.vinyl-spinning {
+  animation: spin-vinyl 4.5s linear infinite;
+}
+
+@keyframes spin-vinyl {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Tonearm Assembly */
+.tonearm-assembly {
+  position: absolute;
+  top: 25px;
+  right: 28px;
+  width: 110px;
+  height: 250px;
+  pointer-events: none;
+  z-index: 3;
+  transform-origin: 55px 45px;
+  transform: rotate(0deg);
+  transition: transform 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* When playing, rotate the tonearm onto the record */
+.tonearm-playing {
+  transform: rotate(23deg);
+}
+
+.tonearm-pivot {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #777 20%, #222 70%);
+  border: 4px solid #444;
+  position: absolute;
+  top: 22px;
+  left: 32px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+}
+
+.tonearm-shaft {
+  width: 6px;
+  height: 180px;
+  background: linear-gradient(90deg, #d1d5db, #9ca3af, #f3f4f6);
+  position: absolute;
+  top: 45px;
+  left: 52px;
+  border-radius: 3px;
+  transform-origin: top center;
+  box-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.tonearm-headshell {
+  width: 16px;
+  height: 32px;
+  background-color: #1a1a1a;
+  border: 1px solid #444;
+  position: absolute;
+  top: 212px;
+  left: 47px;
+  border-radius: 2px;
+  transform: rotate(-12deg);
+  box-shadow: 2px 2px 4px rgba(0,0,0,0.4);
+}
+
+.tonearm-needle {
+  width: 2px;
+  height: 8px;
+  background-color: #ef4444; /* Glowing red needle tip */
+  position: absolute;
+  bottom: -2px;
+  left: 7px;
+  box-shadow: 0 0 6px #ef4444;
+}
+
+/* Turntable Hardware Accents */
+.turntable-brand {
+  position: absolute;
+  top: 24px;
+  left: 28px;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 800;
+  color: #a1887f;
+  letter-spacing: 2px;
+  opacity: 0.6;
+}
+
+.turntable-power-knob {
+  position: absolute;
+  bottom: 24px;
+  left: 28px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #777, #333);
+  border: 3px solid #222;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+}
+
+.power-switch {
+  width: 6px;
+  height: 14px;
+  background-color: #f3f4f6;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(0deg);
+  transition: transform 0.2s ease;
+  border-radius: 2px;
+}
+
+.switch-on {
+  transform: translate(-50%, -50%) rotate(90deg);
+  background-color: var(--accent-color);
+  box-shadow: 0 0 8px var(--accent-glow);
+}
+
+.turntable-pitch-container {
+  position: absolute;
+  bottom: 40px;
+  right: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pitch-slider-track {
+  width: 8px;
+  height: 80px;
+  background-color: #1e1e1e;
+  border-radius: 4px;
+  position: relative;
+  border: 1px solid #3a3a3a;
+}
+
+.pitch-slider-handle {
+  width: 16px;
+  height: 10px;
+  background-color: #d1d5db;
+  border: 1px solid #4b5563;
+  border-radius: 2px;
+  position: absolute;
+  left: -4px;
+  cursor: pointer;
+}
+
+/* Turntable LED VU Meter */
+.turntable-vu-meter {
+  position: absolute;
+  bottom: 24px;
+  left: 80px;
+  width: 140px;
+  height: 24px;
+  background-color: #1a1a1a;
+  border-radius: 6px;
+  border: 2px solid #2d1916;
+  padding: 4px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.turntable-vu-bar {
+  width: 4px;
+  height: 10%;
+  background-color: #f59e0b; /* Amber/Orange LEDs */
+  border-radius: 1px;
+  transition: height 0.1s ease;
+  box-shadow: 0 0 4px rgba(245, 158, 11, 0.3);
+}
+
+.turntable-vu-bar:nth-child(n+13) {
+  background-color: #ef4444; /* Red peak LEDs */
+  box-shadow: 0 0 6px rgba(239, 68, 68, 0.5);
+}
+
+/* Immersive Screensaver Time & Details */
+.screensaver-clock-overlay {
+  position: absolute;
+  top: 60px;
+  left: 80px;
+  right: 80px;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.screensaver-time {
+  font-family: var(--font-lcd);
+  font-size: 54px;
+  font-weight: 900;
+  color: #ffffff;
+  text-shadow: 0 4px 15px rgba(0,0,0,0.5), 0 0 20px rgba(var(--accent-rgb), 0.3);
+}
+
+.screensaver-song-details {
+  text-align: right;
+}
+
+.screensaver-title {
+  font-size: 28px;
+  font-weight: 800;
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+.screensaver-artist {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--accent-color);
+  margin-top: 4px;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+.screensaver-album {
+  font-size: 14px;
+  color: #94a3b8;
+  margin-top: 4px;
+  font-style: italic;
+}
+
+/* Floating Controls Bar */
+.vinyl-controls-bar {
+  width: 100%;
+  max-width: 900px;
+  padding: 16px 24px;
+  border-radius: 20px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.screensaver-active .vinyl-controls-bar {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(15, 23, 42, 0.45);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+.vinyl-bar-song-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 220px;
+  min-width: 0;
+}
+
+/* Autohide Rules for Screensaver Mode */
+.autohide {
+  opacity: 0 !important;
+  pointer-events: none;
+  transform: translateY(20px);
+}
+
+.screensaver-clock-overlay.autohide {
+  transform: translateY(-20px);
+}
+
+.autohide-center {
+  transform: scale(1.22) translateY(0px) !important;
+}
+
+/* Album Card Hover Styles */
+.album-card-hover {
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+}
+
+.album-card-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 20px -5px rgb(0 0 0 / 0.3), var(--shadow-glow);
+  border-color: rgba(var(--accent-rgb), 0.3) !important;
+}
+
+.play-icon-hover {
+  opacity: 0;
+  transform: scale(0.8);
+  transition: var(--transition-smooth);
+}
+
+.song-row:hover .play-icon-hover {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Smart spinning animations for micro VU meters */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-vu-1 {
+  animation: spin-slow 1.2s ease infinite alternate;
+}
+.animate-vu-2 {
+  animation: spin-slow 0.8s ease infinite alternate;
+}
+.animate-vu-3 {
+  animation: spin-slow 1s ease infinite alternate;
+}
+
+/* --- Lyrics Section --- */
+.lyrics-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 32px;
+  overflow: hidden;
+  height: 100%;
+}
+
+.lyrics-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 16px;
+}
+
+.lyrics-content {
+  flex: 1;
+  overflow-y: auto;
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  text-align: center;
+  padding: 20px 0;
+}
+
+.lyrics-line {
+  margin-bottom: 12px;
+  transition: var(--transition-smooth);
+}
+
+.lyrics-line:hover {
+  color: var(--text-primary);
+}
+
+.lyrics-line.active {
+  color: var(--accent-color);
+  font-weight: 600;
+  font-size: 20px;
+  text-shadow: 0 0 8px var(--accent-glow);
+}
+
+/* --- Library / Device Files Section --- */
+.library-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 32px;
+  overflow: hidden;
+}
+
+.library-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.search-input-wrapper {
+  position: relative;
+  width: 300px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 10px 16px 10px 40px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  outline: none;
+  transition: var(--transition-smooth);
+}
+
+.search-input:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 8px var(--accent-glow);
+}
+
+.search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+}
+
+.song-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.song-row {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  border: 1px solid transparent;
+}
+
+.song-row:hover {
+  background-color: var(--bg-secondary);
+  transform: translateX(4px);
+  border-color: var(--border-color);
+}
+
+.song-row.active {
+  background-color: rgba(var(--accent-rgb), 0.1);
+  border-color: rgba(var(--accent-rgb), 0.2);
+}
+
+.song-row-thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  object-fit: cover;
+  margin-right: 16px;
+  background-color: var(--bg-tertiary);
+}
+
+.song-row-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.song-row-title {
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.song-row-artist {
+  font-size: 13px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.song-row-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+/* --- Queue & Recommendations Section --- */
+.queue-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 32px;
+  overflow: hidden;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+.queue-split-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  flex: 1;
+  overflow: hidden;
+}
+
+.queue-column {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.queue-list, .recs-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* --- Settings Menu --- */
+.settings-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 32px;
+  overflow-y: auto;
+}
+
+.settings-group {
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 24px;
+}
+
+.settings-group-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.settings-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.settings-label {
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.settings-description {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+/* Accent Color Option Pills */
+.accent-selector {
+  display: flex;
+  gap: 12px;
+}
+
+.accent-pill {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  border: 3px solid transparent;
+}
+.accent-pill:hover {
+  transform: scale(1.15);
+}
+.accent-pill.selected {
+  border-color: var(--text-primary);
+  transform: scale(1.1);
+}
+
+/* Settings Select/Input Styling */
+.settings-select, .settings-input {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  outline: none;
+}
+.settings-select:focus, .settings-input:focus {
+  border-color: var(--accent-color);
+}
+
+/* --- Sidebar Navigation --- */
+.nav-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-weight: 500;
+  transition: var(--transition-smooth);
+}
+
+.nav-item:hover {
+  color: var(--text-primary);
+  background-color: var(--border-color);
+}
+
+.nav-item.active {
+  color: #ffffff;
+  background-color: var(--accent-color);
+  box-shadow: 0 4px 12px rgba(var(--accent-rgb), 0.3);
+}
+
+/* --- Downloader Banner/Input --- */
+.downloader-panel {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.downloader-input {
+  flex: 1;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  outline: none;
+  transition: var(--transition-smooth);
+}
+
+.downloader-input:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 10px var(--accent-glow);
+}
+
+/* Active Download Progress List (Inside Library or Home) */
+.active-downloads-section {
+  background-color: rgba(var(--accent-rgb), 0.03);
+  border: 1px dashed rgba(var(--accent-rgb), 0.2);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.active-download-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.active-download-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.active-download-progress-bg {
+  width: 100%;
+  height: 4px;
+  background-color: var(--bg-tertiary);
+  border-radius: 2px;
+  margin-top: 6px;
+  overflow: hidden;
+}
+
+.active-download-progress-fill {
+  height: 100%;
+  background-color: var(--accent-color);
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+/* --- Animations --- */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 15px rgba(var(--accent-rgb), 0.3); }
+  50% { box-shadow: 0 0 25px rgba(var(--accent-rgb), 0.6); }
+}
+
+.glowing {
+  animation: pulse-glow 2s infinite;
+}

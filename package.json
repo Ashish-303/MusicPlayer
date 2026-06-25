@@ -1,0 +1,26 @@
+{
+  "name": "youtube-music-downloader-player",
+  "version": "1.0.0",
+  "description": "High-quality YouTube music downloader and player with modern and retro skins.",
+  "main": "server/index.js",
+  "scripts": {
+    "setup": "node server/setup-binary.js && npm install --prefix client",
+    "server": "node server/index.js",
+    "client": "npm run dev --prefix client",
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "build": "npm run build --prefix client",
+    "start": "node server/index.js"
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0-rc.12",
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "ffmpeg-static": "^5.2.0",
+    "node-youtube-music": "^0.10.3",
+    "open": "^8.4.2"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "private": true
+}
